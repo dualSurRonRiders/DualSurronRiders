@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DualSurRonRiders - Nos Motos</title>
+<style>
+  body {
+    background-color: #000;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+  }
+
+  h1 {
+    color: #00ff66;
+    margin-top: 40px;
+  }
+
+  /* Section NOS MOTOS */
+  .products-section {
+    padding: 50px 20px;
+    color: #fff;
+  }
+
+  .products-section h2 {
+    color: #fff;
+    border-bottom: 2px solid #00ff66;
+    display: inline-block;
+    padding-bottom: 5px;
+    margin-bottom: 30px;
+  }
+
+  /* Grille des produits */
+  .product-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+  }
+
+  .product {
+    border: 2px solid #00ff66;
+    border-radius: 10px;
+    padding: 20px;
+    width: 220px;
+    cursor: pointer;
+    background-color: transparent;
+    color: #fff;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .product:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #00ff66;
+  }
+
+  .product img {
+    width: 100%;
+    border-radius: 8px;
+  }
+
+  .product h3 {
+    color: #fff;
+    margin-top: 10px;
+  }
+
+  /* Bloc d'infos produit */
+  .info {
+    margin-top: 40px;
+    padding: 20px;
+    border: 2px solid #00ff66;
+    border-radius: 10px;
+    background: rgba(0, 255, 102, 0.05);
+    color: #fff;
+    display: none;
+  }
+
+  .info h3 {
+    color: #fff;
+  }
+
+  .info button {
+    margin-top: 15px;
+    padding: 10px 25px;
+    background: transparent;
+    border: 2px solid #00ff66;
+    border-radius: 20px;
+    color: #00ff66;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+  }
+
+  .info button:hover {
+    background: #00ff66;
+    color: #000;
+  }
+
+  /* Section de contact */
+  #contact-section {
+    display: none;
+    margin-top: 40px;
+    border: 2px solid #00ff66;
+    border-radius: 10px;
+    padding: 30px;
+    width: 80%;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    background: rgba(0, 255, 102, 0.05);
+  }
+
+  #contact-section input, #contact-section textarea {
+    width: 90%;
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #00ff66;
+    background: #000;
+    color: #fff;
+    font-size: 1em;
+  }
+
+  #contact-section button {
+    margin-top: 10px;
+    padding: 10px 30px;
+    border: 2px solid #00ff66;
+    background: transparent;
+    color: #00ff66;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  #contact-section button:hover {
+    background: #00ff66;
+    color: #000;
+  }
+
+  footer {
+    margin-top: 50px;
+    padding: 15px;
+    border-top: 1px solid #00ff66;
+    color: #00ff66;
+    font-size: 0.9em;
+  }
+</style>
+</head>
+<body>
+
+<h1>DUALSURRONRIDERS ⚡</h1>
+
+<section class="products-section">
+  <h2>NOS MOTOS</h2>
+
+  <div class="product-grid">
+    <div class="product" onclick="showInfo('Sur-Ron Rouge', 'Puissance : 8 kW', 'Autonomie : 100 km', 'Prix : 5 990 €')">
+      <img src="images/sur-ron-red.jpg" alt="Sur-Ron Rouge">
+      <h3>Sur-Ron Rouge</h3>
+    </div>
+
+    <div class="product" onclick="showInfo('Sur-Ron Black Edition', 'Puissance : 10 kW', 'Autonomie : 120 km', 'Prix : 6 490 €')">
+      <img src="images/sur-ron-black.jpg" alt="Sur-Ron Black Edition">
+      <h3>Sur-Ron Black Edition</h3>
+    </div>
+
+    <div class="product" onclick="showInfo('Sur-Ron Ultra Bee', 'Puissance : 12 kW', 'Autonomie : 140 km', 'Prix : 7 190 €')">
+      <img src="images/sur-ron-ultra.jpg" alt="Sur-Ron Ultra Bee">
+      <h3>Sur-Ron Ultra Bee</h3>
+    </div>
+
+    <div class="product" onclick="showInfo('Ronster Viper', 'Puissance : 10 kW', 'Autonomie : 130 km', 'Prix : 7 490 €')">
+      <img src="images/ronster-viper.jpg" alt="Ronster Viper">
+      <h3>Ronster Viper</h3>
+    </div>
+  </div>
+
+  <div id="product-info" class="info">
+    <h3 id="info-title"></h3>
+    <p id="info-details"></p>
+    <button onclick="showContact()">🛒 Buy</button><br>
+    <button onclick="hideInfo()">⬅ Retour à l'accueil</button>
+  </div>
+
+  <div id="contact-section">
+    <h3>Contact pour <span id="product-name"></span></h3>
+    <form action="https://formsubmit.co/DualSurronRiders@proton.me" method="POST">
+  <input type="hidden" name="_subject" value="Nouvelle demande DualSurRonRiders">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" id="product" name="Produit">
+  <input type="text" name="Nom" placeholder="Votre nom" required><br>
+  <input type="email" name="Email" placeholder="Votre email" required><br>
+  <textarea name="Message" placeholder="Votre message..." rows="4" required></textarea><br>
+  <button type="submit">Envoyer</button>
+</form>
+
+  </div>
+</section>
+
+<footer>
+  © 2025 DualSurRonRiders — Créé par des passionnés ⚡
+</footer>
+
+<script>
+let selectedProduct = '';
+
+function showInfo(name, power, range, price) {
+  selectedProduct = name;
+  document.getElementById("info-title").innerText = name;
+  document.getElementById("info-details").innerHTML = `${power}<br>${range}<br>${price}`;
+  document.getElementById("product-info").style.display = "block";
+  document.querySelector(".product-grid").style.display = "none";
+  document.getElementById("contact-section").style.display = "none";
+}
+
+function hideInfo() {
+  document.getElementById("product-info").style.display = "none";
+  document.querySelector(".product-grid").style.display = "flex";
+  document.getElementById("contact-section").style.display = "none";
+}
+
+function showContact() {
+  document.getElementById("contact-section").style.display = "block";
+  document.getElementById("product-name").innerText = selectedProduct;
+}
+
+function sendEmail(event) {
+  event.preventDefault();
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const message = document.getElementById("message").value;
+  const subject = `Demande d'achat - ${selectedProduct}`;
+  const body = `Nom: ${name}\nEmail: ${email}\nProduit: ${selectedProduct}\nMessage:\n${message}`;
+  window.location.href = `mailto:nkeneabangnathan7@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+</script>
+
+</body>
+</html>

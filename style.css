@@ -1,0 +1,259 @@
+/* Style principal pour dualSurronriders */
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #000;
+  color: #fff;
+  text-align: center;
+}
+
+header {
+  padding: 40px;
+  background-color: #111;
+  border-bottom: 2px solid #00ff00;
+}
+
+h1 {
+  color: #00ff00;
+  font-size: 2.8em;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+header p {
+  font-size: 1.2em;
+  color: #ccc;
+}
+
+.motos {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 40px 20px;
+  gap: 20px;
+}
+
+.carte {
+  background-color: #1a1a1a;
+  border: 2px solid #000000;
+  border-radius: 10px;
+  padding: 20px;
+  width: 250px;
+  box-shadow: 0 0 15px #000000;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.carte:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px #000000;
+}
+
+.carte h2 {
+  color: #000000;
+}
+
+button {
+  background-color: #000000;
+  color: #000;
+  border: none;
+  padding: 10px 15px;
+  font-weight: bold;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #00cc00;
+}
+
+footer {
+  margin-top: 50px;
+  padding: 20px;
+  background-color: #111;
+  border-top: 1px solid #00ff00;
+  font-size: 0.9em;
+}
+.carte img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+.section-hidden {
+  display: none;
+}
+
+.section-active {
+  display: block;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 15px;
+  font-weight: bold;
+}
+nav a:hover {
+  color: #ccc; /* white*/
+}
+/* Section générale */
+.section-hidden {
+  display: none;
+}
+
+.section-active {
+  display: block;
+}
+
+/* Grille des produits */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.product-card {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  padding: 15px;
+}
+
+.product-card img {
+  width: 100%;
+  height: auto;
+  border-bottom: 1px solid #ddd;
+}
+
+.product-card h3 {
+  font-size: 1.2rem;
+  margin-top: 15px;
+}
+
+.product-card p {
+  font-size: 1rem;
+  color: #555;
+}
+
+.product-card button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.product-card button:hover {
+  background-color: #0056b3;
+}
+<style>
+.video-container {
+  position: relative;
+  padding-bottom: 56.25%; /* ratio 4:3 */
+  height: 0;
+  overflow: hidden;
+  max-width: 50%;
+}
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 50%;
+}
+</style>
+<style>
+#surron-video {
+  text-align: center;
+  background-color: #f7f7f7;
+  padding: 60px 20px;
+}
+#surron-video h2 {
+  font-size: 2.5em;
+  margin-bottom: 30px;
+  color: #111;
+}
+</style>
+
+<section id="surron-video">
+  <h2>SURRON</h2>
+  <iframe width="560" height="315"
+          src="https://www.youtube.com/embed/4AZ8SI7qOYk?autoplay=1&loop=1&playlist=4AZ8SI7qOYk&mute=1"
+          frameborder="0"
+          allow="autoplay; encrypted-media"
+          allowfullscreen>
+  </iframe>
+</section>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Sur Ronster - Produit</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 400px;
+            margin: auto;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .product img {
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        .product h2 {
+            margin: 15px 0 10px;
+        }
+
+        .product p {
+            color: #555;
+        }
+
+        .price {
+            font-size: 1.5em;
+            color: #e60000;
+            margin: 10px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #000;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+
+        .btn:hover {
+            background-color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    
+
